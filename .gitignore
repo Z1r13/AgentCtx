@@ -1,0 +1,7 @@
+# Build outputs
+/bin/
+# Local derived AgentCtx data (never commit)
+.ai/local/
+.agentctx/local/
+# Node
+node_modules/

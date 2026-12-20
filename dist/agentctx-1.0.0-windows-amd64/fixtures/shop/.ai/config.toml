@@ -1,0 +1,8 @@
+schema = 1
+project_id = "P-SHOPFIXTURE"
+
+[checks.tests]
+command = "node"
+args = ["--test", "tests/import/import.test.mjs"]
+timeout_sec = 30
+description = "Node test suite for CSV import"

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agentctx",
+  "version": "1.0.0",
+  "description": "Project memory and task continuity for coding agents: resumable task cards, bounded code inspection and verification evidence.",
+  "author": {
+    "name": "Rashid"
+  },
+  "license": "MIT",
+  "keywords": ["memory", "tasks", "mcp", "continuity", "agentctx"]
+}

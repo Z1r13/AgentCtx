@@ -1,0 +1,26 @@
+{
+  "name": "agentctx",
+  "version": "1.0.0",
+  "description": "Project memory and task continuity for coding agents: resumable task cards, bounded code inspection and verification evidence.",
+  "author": {
+    "name": "Rashid"
+  },
+  "homepage": "https://github.com/Z1r13/AgentCtx",
+  "repository": "https://github.com/Z1r13/AgentCtx",
+  "license": "MIT",
+  "keywords": ["memory", "tasks", "mcp", "continuity", "agentctx"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AgentCtx",
+    "shortDescription": "Project memory and task continuity",
+    "longDescription": "Resumable task cards, bounded code inspection and verification evidence shared across coding agents.",
+    "developerName": "Rashid",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Продолжи прерванную задачу",
+      "Покажи состояние задачи"
+    ]
+  }
+}

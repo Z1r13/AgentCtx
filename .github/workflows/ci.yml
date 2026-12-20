@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Go tests
+        run: go test ./... -count=1
+      - name: Build core
+        shell: bash
+        run: |
+          mkdir -p bin
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            go build -trimpath -o bin/agentctx.exe ./cmd/agentctx
+          else
+            go build -trimpath -o bin/agentctx ./cmd/agentctx
+          fi
+      - name: Adapter contract tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then export AGENTCTX_BIN="$PWD/bin/agentctx.exe"; else export AGENTCTX_BIN="$PWD/bin/agentctx"; fi
+          node --test adapters/opencode/test/plugin.test.mjs
+      - name: Validate client packages
+        shell: bash
+        run: |
+          BIN=bin/agentctx; [ "$RUNNER_OS" = "Windows" ] && BIN=bin/agentctx.exe
+          for c in opencode codex antigravity; do "$BIN" validate --client "$c" --path "adapters/$c" --json; done
+      - name: Package build (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Package build (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: sh scripts/build.sh

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentctx": {
+      "command": "__AGENTCTX_BIN__",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="AgentCtx">
+  <rect width="128" height="128" rx="24" fill="#10261f"/>
+  <path d="M30 42h68M30 64h44M30 86h54" stroke="#e8f3ee" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="92" cy="64" r="9" fill="#f0b429"/>
+  <circle cx="92" cy="86" r="9" fill="#59c3a3"/>
+</svg>

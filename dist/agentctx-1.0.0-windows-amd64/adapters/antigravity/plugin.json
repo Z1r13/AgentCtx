@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agentctx",
+  "displayName": "AgentCtx",
+  "version": "1.0.0",
+  "description": "Project memory and task continuity for coding agents: resumable task cards, bounded code inspection and verification evidence.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Продолжи прерванную задачу",
+    "Покажи состояние задачи"
+  ],
+  "author": {
+    "name": "Rashid"
+  },
+  "homepage": "https://github.com/Z1r13/AgentCtx",
+  "repository": "https://github.com/Z1r13/AgentCtx",
+  "license": "MIT",
+  "keywords": ["memory", "tasks", "mcp", "continuity", "agentctx"]
+}
